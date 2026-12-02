@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Dashboard</title>
+  <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">↗</span><span>Market<span class="brand-accent">Watch</span></span></div>
+      <span class="demo-tag">SIMULATED MARKET DATA</span>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR PERSONAL WATCHLIST</p>
+      <h1 id="page-title">Trading dashboard</h1>
+      <p>Track selected stocks, monitor price changes and keep your watchlist between visits.</p>
+    </section>
+    <section class="summary" aria-label="Watchlist overview">
+      <article><p>Stocks watched</p><strong id="stock-count">0</strong></article>
+      <article><p>Gainers / Losers</p><strong id="market-count">0 / 0</strong></article>
+      <article><p>Last successful refresh</p><strong class="time" id="last-refresh">—</strong></article>
+    </section>
+    <section class="controls" aria-labelledby="add-heading">
+      <div><h2 id="add-heading">Add a stock</h2><p class="muted">Available demo symbols: AAPL, GOOGL, MSFT, TSLA, AMZN.</p></div>
+      <form id="add-stock-form">
+        <label for="stock-symbol" class="sr-only">Stock symbol</label>
+        <input id="stock-symbol" name="symbol" type="text" placeholder="e.g. AAPL" maxlength="10" required autocomplete="off" spellcheck="false">
+        <button id="add-button" type="submit">+ Add to watchlist</button>
+      </form>
+    </section>
+    <section aria-labelledby="watchlist-heading" class="watchlist">
+      <div class="section-heading">
+        <div><h2 id="watchlist-heading">Your watchlist</h2><p class="muted">Automatically refreshes every 30 seconds.</p></div>
+        <button id="refresh-button" class="secondary" type="button">↻ Refresh now</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="stock-container" class="stock-grid"></div>
+    </section>
+  </main>
+  <footer>Educational simulator · Prices are generated, not live exchange quotes. Not investment advice.</footer>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
