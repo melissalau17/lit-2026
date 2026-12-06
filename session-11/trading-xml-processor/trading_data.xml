@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TradingData>
+  <Portfolio id="P001" owner="John Doe">
+    <Position>
+      <Symbol>AAPL</Symbol><Shares>100</Shares>
+      <AveragePrice>150.25</AveragePrice><CurrentPrice>155.50</CurrentPrice>
+    </Position>
+    <Position>
+      <Symbol>GOOGL</Symbol><Shares>50</Shares>
+      <AveragePrice>2850.00</AveragePrice><CurrentPrice>2900.00</CurrentPrice>
+    </Position>
+  </Portfolio>
+</TradingData>
