@@ -1,0 +1,46 @@
+
+services:
+
+  market-data:
+    image: local/market-data-service:1.0.0
+    ports:
+      - "127.0.0.1:8082:8080"
+
+  portfolio-db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: portfolio
+      MYSQL_USER: portfolio
+      MYSQL_PASSWORD: ${COMPOSE_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${COMPOSE_ROOT_PASSWORD}
+    volumes:
+      - portfolio-data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'mysql -h 127.0.0.1 -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE" -e "SELECT 1"'
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  portfolio:
+    image: local/portfolio-service:1.0.0
+    ports:
+      - "127.0.0.1:8081:8080"
+    environment:
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:mysql://portfolio-db:3306/portfolio
+      QUARKUS_DATASOURCE_USERNAME: portfolio
+      QUARKUS_DATASOURCE_PASSWORD: ${COMPOSE_DB_PASSWORD}
+      QUARKUS_REST_CLIENT_MARKET_DATA_URL: http://market-data:8080
+      QUARKUS_HIBERNATE_ORM_SCHEMA_MANAGEMENT_STRATEGY: drop-and-create
+      QUARKUS_HIBERNATE_ORM_DATA_MANAGEMENT_STRATEGY: create
+      QUARKUS_HIBERNATE_ORM_DATA_MANAGEMENT_INIT_SCRIPT: data.sql
+    depends_on:
+      market-data:
+        condition: service_started
+      portfolio-db:
+        condition: service_healthy
+
+volumes:
+  portfolio-data:
