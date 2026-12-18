@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="TradingData">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Portfolio" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Position"
+                                        minOccurs="0"
+                                        maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Symbol"
+                                                    type="xs:string"/>
+                                        <xs:element name="Shares"
+                                                    type="xs:positiveInteger"/>
+                                        <xs:element name="AveragePrice"
+                                                    type="xs:decimal"/>
+                                        <xs:element name="CurrentPrice"
+                                                    type="xs:decimal"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+
+                        <!-- Required portfolio attributes -->
+                        <xs:attribute name="id"
+                                      type="xs:ID"
+                                      use="required"/>
+                        <xs:attribute name="owner"
+                                      type="xs:string"
+                                      use="required"/>
+
+                        <!-- Optional calculated report attributes -->
+                        <xs:attribute name="totalValue"
+                                      type="xs:double"
+                                      use="optional"/>
+                        <xs:attribute name="profitLoss"
+                                      type="xs:double"
+                                      use="optional"/>
+
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

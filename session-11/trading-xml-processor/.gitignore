@@ -1,0 +1,4 @@
+*.class
+large_trading_data.xml
+output_trading_data.xml
+.DS_Store
