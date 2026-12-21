@@ -1,0 +1,20 @@
+{
+  "name": "session17-trading-exercises",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "exercise:17.1": "node src/demo-17.1.js",
+    "exercise:17.2": "npm run build --silent && node dist/demo-17.2.js",
+    "exercise:17.3": "npm run build --silent && node dist/demo-17.3.js",
+    "test": "npm run build --silent && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

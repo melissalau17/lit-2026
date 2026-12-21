@@ -1,0 +1,88 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> session17-trading-exercises@1.0.0 exercise:17.1
+> node src/demo-17.1.js
+
+=== Exercise 17.1: JavaScript Trading Calculator ===
+┌─────────┬──────────┬──────────────┬───────┐
+│ (index) │ quantity │ currentPrice │ value │
+├─────────┼──────────┼──────────────┼───────┤
+│ AAPL    │ 5        │ 155          │ 775   │
+│ GOOGL   │ 5        │ 2850         │ 14250 │
+└─────────┴──────────┴──────────────┴───────┘
+Cash balance: $5300.00
+Portfolio value: $20325.00
+Total trades: 3
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> session17-trading-exercises@1.0.0 exercise:17.2
+> npm run build --silent && node dist/demo-17.2.js
+
+=== Exercise 17.2: TypeScript Trading System ===
+┌─────────┬──────────┬──────────────┬───────┐
+│ (index) │ quantity │ currentPrice │ value │
+├─────────┼──────────┼──────────────┼───────┤
+│ AAPL    │ 5        │ 155          │ 775   │
+│ GOOGL   │ 5        │ 2850         │ 14250 │
+└─────────┴──────────┴──────────────┴───────┘
+Cash balance: $5300.00
+Portfolio value: $20325.00
+Total trades: 3
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> session17-trading-exercises@1.0.0 exercise:17.3
+> npm run build --silent && node dist/demo-17.3.js
+
+=== Exercise 17.3: Async Trading Platform (simulated) ===
+AAPL price update: $150.00
+Market buy: filled at $150
+Limit sell: pending (target $155)
+Additional order: cancelled
+AAPL price update: $155.00
+Limit sell: filled at $155
+┌─────────┬────────┬──────────┬─────────────┬──────────────┬───────────────┐
+│ (index) │ symbol │ quantity │ averageCost │ currentPrice │ unrealizedPnL │
+├─────────┼────────┼──────────┼─────────────┼──────────────┼───────────────┤
+│ 0       │ 'AAPL' │ 50       │ 150         │ 155          │ 250           │
+└─────────┴────────┴──────────┴─────────────┴──────────────┴───────────────┘
+Cash balance: $92750.00
+Positions value: $7750.00
+Portfolio value: $100500.00
+Unrealized P/L: $250.00
+Price stream stopped.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> session17-trading-exercises@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> session17-trading-exercises@1.0.0 test
+> npm run build --silent && node --test tests/*.test.mjs
+
+✔ market orders and weighted average cost (17.508644ms)
+✔ market order is rejected without quote, funds or shares (16.466316ms)
+✔ buy and sell limit orders wait until their price is reached (10.643148ms)
+✔ marketable limit order fills immediately (5.543628ms)
+✔ concurrent orders cannot overspend cash or oversell shares (10.909925ms)
+✔ overlapping price updates cannot fill the same order twice (5.572521ms)
+✔ limit prices are rechecked after asynchronous delay (9.622523ms)
+✔ cancelling an executing limit order prevents the fill (5.491491ms)
+✔ price subscriptions deliver updates and unsubscribe independently (0.630777ms)
+✔ invalid asynchronous order inputs are rejected (0.833685ms)
+✔ TradingCalculator: buys, sells and calculates portfolio value (1.643756ms)
+✔ TradingCalculator: insufficient funds and shares leave state unchanged (0.447428ms)
+✔ TradingCalculator: invalid inputs are rejected (0.259912ms)
+✔ TradingCalculator: a fully sold holding is removed (0.134298ms)
+✔ TypeScriptTradingCalculator: buys, sells and calculates portfolio value (0.438765ms)
+✔ TypeScriptTradingCalculator: insufficient funds and shares leave state unchanged (0.127297ms)
+✔ TypeScriptTradingCalculator: invalid inputs are rejected (0.168788ms)
+✔ TypeScriptTradingCalculator: a fully sold holding is removed (0.069813ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165.787664
