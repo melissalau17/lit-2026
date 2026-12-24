@@ -1,0 +1,41 @@
+<article class="stock-card" [attr.aria-label]="stock.symbol + ' holding'">
+  <header class="stock-head">
+    <div class="symbol-mark" aria-hidden="true">{{ stock.symbol.slice(0, 2) }}</div>
+    <div class="stock-identity">
+      <h3>{{ stock.symbol }}</h3>
+      <p>{{ stock.companyName }}</p>
+    </div>
+    <button type="button" class="remove-btn" (click)="onRemove()"
+            [attr.aria-label]="'Remove ' + stock.symbol" title="Remove holding">×</button>
+  </header>
+
+  <div class="quote">
+    <div class="muted">Current price</div>
+    <strong class="price">{{ stock.currentPrice | currency:'USD':'symbol':'1.2-2' }}</strong>
+    <p class="change" [ngClass]="getChangeClass(getPriceChange())" data-testid="daily-change">
+      <span aria-hidden="true">{{ getPriceChange() > 0 ? '↗' : getPriceChange() < 0 ? '↘' : '−' }}</span>
+      {{ getPriceChange() > 0 ? '+' : '' }}{{ getPriceChange() | number:'1.2-2' }}
+      ({{ getPriceChangePercent() > 0 ? '+' : '' }}{{ getPriceChangePercent() | number:'1.2-2' }}%)
+      <span class="change-context">today</span>
+    </p>
+  </div>
+
+  <dl class="metrics">
+    <div><dt>Volume</dt><dd>{{ stock.volume | number:'1.0-0' }}</dd></div>
+    <div><dt>Shares held</dt><dd>{{ stock.shares | number:'1.0-0' }}</dd></div>
+    <div><dt>Purchase price</dt><dd>{{ stock.purchasePrice | currency:'USD':'symbol':'1.2-2' }}</dd></div>
+  </dl>
+
+  <footer class="stock-footer">
+    <div>
+      <span>Market value</span>
+      <strong>{{ getHoldingValue() | currency:'USD':'symbol':'1.2-2' }}</strong>
+    </div>
+    <div class="pnl">
+      <span>Position P/L</span>
+      <strong [ngClass]="getChangeClass(getProfitLoss())">
+        {{ getProfitLoss() > 0 ? '+' : '' }}{{ getProfitLoss() | currency:'USD':'symbol':'1.2-2' }}
+      </strong>
+    </div>
+  </footer>
+</article>

@@ -1,0 +1,19 @@
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+.topbar { background: #ffffff; border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 28px; min-height: 65px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--text); font-size: 23px; letter-spacing: -.065em; font-weight: 800; text-decoration: none; }
+.brand-icon { display: flex; align-items: end; gap: 3px; background: #146653; border-radius: 8px; width: 31px; height: 31px; padding: 7px; }
+.brand-icon i { display: block; width: 4px; height: 45%; background: #e5fbf5; border-radius: 1px; }
+.brand-icon i:nth-child(2) { height: 70%; }
+.brand-icon i:nth-child(3) { height: 100%; }
+.brand-period { color: #258771; }
+.course-label { color: var(--muted); font-size: 12px; }
+main { flex: 1; }
+.site-footer { text-align: center; color: var(--muted); font-size: 12px; padding: 18px 15px; border-top: 1px solid var(--border); }
+.skip-link { position: absolute; z-index: 5; top: -100px; left: 10px; background: #fff; padding: 10px; color: var(--text); }
+.skip-link:focus { top: 8px; }
+@media (max-width: 480px) {
+  .topbar-inner { padding: 0 15px; min-height: 59px; }
+  .brand { font-size: 20px; }
+  .course-label { font-size: 10px; text-align: right; }
+}

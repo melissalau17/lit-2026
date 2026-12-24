@@ -1,0 +1,83 @@
+<div class="page-container">
+  <header class="page-heading">
+    <div>
+      <h1>Your portfolio</h1>
+      <p class="intro">Track your holdings and see how your positions are performing.</p>
+    </div>
+    <span class="simulation-label"><span aria-hidden="true"></span> Simulated market data</span>
+  </header>
+
+  <section class="summary-grid" aria-label="Portfolio summary">
+    <article class="summary-card summary-primary">
+      <span class="summary-label">Total portfolio value</span>
+      <strong data-testid="total-value">{{ getTotalPortfolioValue() | currency:'USD':'symbol':'1.2-2' }}</strong>
+      <span class="summary-detail">Market value of all holdings</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Total investment</span>
+      <strong data-testid="total-investment">{{ getTotalInvestment() | currency:'USD':'symbol':'1.2-2' }}</strong>
+      <span class="summary-detail">Original purchase cost</span>
+    </article>
+    <article class="summary-card">
+      <span class="summary-label">Total unrealized P/L</span>
+      <strong data-testid="total-pnl" [ngClass]="{'positive': getTotalProfitLoss() > 0, 'negative': getTotalProfitLoss() < 0}">
+        {{ getTotalProfitLoss() > 0 ? '+' : '' }}{{ getTotalProfitLoss() | currency:'USD':'symbol':'1.2-2' }}
+      </strong>
+      <span class="summary-detail" data-testid="pnl-percent">
+        {{ getTotalProfitLossPercent() > 0 ? '+' : '' }}{{ getTotalProfitLossPercent() | number:'1.2-2' }}% return on cost
+      </span>
+    </article>
+  </section>
+
+  <section class="holdings-section" aria-labelledby="holdings-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="holdings-title">Holdings <span class="holding-count">{{ stocks.length }}</span></h2>
+        <p>Latest simulated prices and your position details.</p>
+      </div>
+      <button type="button" class="secondary-btn" (click)="resetPortfolio()">Reset sample</button>
+    </div>
+
+    <!-- Required *ngFor directive from Exercise 18.2; track symbols for stable DOM identity. -->
+    <div class="stock-grid" *ngIf="stocks.length > 0; else emptyState">
+      <app-stock-card *ngFor="let stock of stocks; trackBy: trackBySymbol"
+        [stock]="stock" (remove)="removeStock($event)"></app-stock-card>
+    </div>
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <h3>No holdings yet</h3>
+        <p>Add a stock using the form below or restore the sample portfolio.</p>
+      </div>
+    </ng-template>
+  </section>
+
+  <section class="form-section" aria-labelledby="add-title">
+    <div class="form-intro">
+      <h2 id="add-title">Add a holding</h2>
+      <p>Choose a stock and enter your position details. This is a simulation, not an order.</p>
+    </div>
+    <form (ngSubmit)="addStock()" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="stock">Stock</label>
+          <select name="symbol" id="stock" [ngModel]="selectedSymbol" (ngModelChange)="onStockSelected($event)" required>
+            <option value="">Select stock</option>
+            <option *ngFor="let quote of availableStocks" [value]="quote.symbol">{{ quote.symbol }} — {{ quote.companyName }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="shares">Shares</label>
+          <input id="shares" name="shares" type="number" [(ngModel)]="shares" min="1" max="1000000" step="1" required inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="purchase-price">Purchase price (USD)</label>
+          <input id="purchase-price" name="purchasePrice" type="number" [(ngModel)]="purchasePrice" min="0.01" max="1000000" step="0.01" required inputmode="decimal" placeholder="0.00">
+        </div>
+        <button class="primary-btn" type="submit" [disabled]="availableStocks.length === 0">Add holding <span aria-hidden="true">+</span></button>
+      </div>
+      <p *ngIf="availableStocks.length === 0" class="form-help">All sample stocks are already in your portfolio. Remove a holding to add it again.</p>
+      <p *ngIf="formError" class="form-error" role="alert">{{ formError }}</p>
+      <p *ngIf="notice" class="form-notice" role="status">{{ notice }}</p>
+    </form>
+  </section>
+</div>

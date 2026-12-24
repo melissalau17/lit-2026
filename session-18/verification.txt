@@ -1,0 +1,67 @@
+SESSION 18 — VERIFICATION RESULTS
+Environment: Linux, Node.js 24.24.0, Angular CLI 22.3.2
+Browser: Chromium 158.0.8127.0 (custom executable; default browser download could not be accessed in the verification environment).
+All final commands exited with status 0.
+
+STRICT TYPE CHECK
+-----------------
+> session-18@1.0.0 typecheck
+> ngc --noEmit -p tsconfig.app.json
+
+PRODUCTION BUILD
+----------------
+> session-18@1.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files   | Names         |  Raw size | Estimated transfer size
+main-52LUXWFH.js      | main          | 226.35 kB |                61.13 kB
+polyfills-EZ4WMEN6.js | polyfills     |  36.59 kB |                11.88 kB
+styles-DCIX35UR.css   | styles        | 695 bytes |               695 bytes
+
+                      | Initial total | 263.63 kB |                73.71 kB
+
+Application bundle generation complete. [1.930 seconds] - 2026-12-24T18:07:25.371Z
+
+UNIT TESTS
+----------
+> session-18@1.0.0 test
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Application bundle generation complete. [1.256 seconds] - 2026-12-24T18:07:28.680Z
+
+
+ RUN  v5.1.2 .
+
+
+ Test Files  4 passed (4)
+      Tests  17 passed (17)
+   Start at  01:07:28
+   Duration  1.50s (environment 62%, setup 26%, tests 5%, import 4%, transform 3%)
+
+PLAYWRIGHT BROWSER TESTS
+------------------------
+> session-18@1.0.0 test:e2e
+> playwright test
+
+
+Running 8 tests using 2 workers
+
+  ✓  2 [chromium] › tests/portfolio.spec.ts:3:1 › initial portfolio shows correct stock cards and P/L (561ms)
+  ✓  1 [chromium] › tests/portfolio.spec.ts:20:1 › add holding then remove it and restore original totals (653ms)
+  ✓  3 [chromium] › tests/portfolio.spec.ts:35:1 › invalid input is rejected without changing portfolio (539ms)
+  ✓  4 [chromium] › tests/portfolio.spec.ts:51:1 › all stocks can be removed and the sample restored (539ms)
+  ✓  5 [chromium] › tests/portfolio.spec.ts:65:1 › keyboard can access the form and remove a holding (353ms)
+  ✓  6 [chromium] › tests/portfolio.spec.ts:85:3 › responsive layout: mobile (340ms)
+  ✓  7 [chromium] › tests/portfolio.spec.ts:85:3 › responsive layout: tablet (336ms)
+  ✓  8 [chromium] › tests/portfolio.spec.ts:85:3 › responsive layout: desktop (324ms)
+
+  8 passed (7.0s)
+
+SUMMARY
+17 unit tests + 8 browser tests = 25 passed, 0 failed.
+Production UI also rendered and visually inspected at 390, 768 and 1440 pixel widths.
+Mac-specific installation was not executed here.
