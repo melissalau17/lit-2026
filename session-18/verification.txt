@@ -1,10 +1,10 @@
-SESSION 18 — VERIFICATION RESULTS
-Environment: Linux, Node.js 24.24.0, Angular CLI 22.3.2
-Browser: Chromium 158.0.8127.0 (custom executable; default browser download could not be accessed in the verification environment).
-All final commands exited with status 0.
+SESSION 18 — COMPLETE EXERCISES 18.1–18.3 — VERIFICATION
+Environment: Linux, Node.js 24.24.0, Angular CLI 22.3.2, TypeScript 6.0.3.
+Browser: Chromium 158 (custom executable; normal Playwright browser could not be downloaded in the test environment).
+All four final verification commands exited successfully.
 
-STRICT TYPE CHECK
------------------
+STRICT TYPE AND TEMPLATE CHECK
+------------------------------
 > session-18@1.0.0 typecheck
 > ngc --noEmit -p tsconfig.app.json
 
@@ -16,13 +16,13 @@ PRODUCTION BUILD
 ❯ Building...
 ✔ Building...
 Initial chunk files   | Names         |  Raw size | Estimated transfer size
-main-52LUXWFH.js      | main          | 226.35 kB |                61.13 kB
-polyfills-EZ4WMEN6.js | polyfills     |  36.59 kB |                11.88 kB
+main-JV3VR5BB.js      | main          | 259.01 kB |                68.14 kB
+polyfills-BVLIAXEG.js | polyfills     |  36.59 kB |                11.88 kB
 styles-DCIX35UR.css   | styles        | 695 bytes |               695 bytes
 
-                      | Initial total | 263.63 kB |                73.71 kB
+                      | Initial total | 296.29 kB |                80.72 kB
 
-Application bundle generation complete. [1.930 seconds] - 2026-12-24T18:07:25.371Z
+Application bundle generation complete. [2.418 seconds] - 2026-12-24T18:44:08.327Z
 
 UNIT TESTS
 ----------
@@ -31,16 +31,16 @@ UNIT TESTS
 
 ❯ Building...
 ✔ Building...
-Application bundle generation complete. [1.256 seconds] - 2026-12-24T18:07:28.680Z
+Application bundle generation complete. [1.514 seconds] - 2026-12-24T18:44:10.408Z
 
 
  RUN  v5.1.2 .
 
 
- Test Files  4 passed (4)
-      Tests  17 passed (17)
-   Start at  01:07:28
-   Duration  1.50s (environment 62%, setup 26%, tests 5%, import 4%, transform 3%)
+ Test Files  5 passed (5)
+      Tests  27 passed (27)
+   Start at  01:44:10
+   Duration  1.88s (environment 64%, setup 25%, transform 4%, tests 4%, import 2%)
 
 PLAYWRIGHT BROWSER TESTS
 ------------------------
@@ -48,20 +48,27 @@ PLAYWRIGHT BROWSER TESTS
 > playwright test
 
 
-Running 8 tests using 2 workers
+Running 15 tests using 2 workers
 
-  ✓  2 [chromium] › tests/portfolio.spec.ts:3:1 › initial portfolio shows correct stock cards and P/L (561ms)
-  ✓  1 [chromium] › tests/portfolio.spec.ts:20:1 › add holding then remove it and restore original totals (653ms)
-  ✓  3 [chromium] › tests/portfolio.spec.ts:35:1 › invalid input is rejected without changing portfolio (539ms)
-  ✓  4 [chromium] › tests/portfolio.spec.ts:51:1 › all stocks can be removed and the sample restored (539ms)
-  ✓  5 [chromium] › tests/portfolio.spec.ts:65:1 › keyboard can access the form and remove a holding (353ms)
-  ✓  6 [chromium] › tests/portfolio.spec.ts:85:3 › responsive layout: mobile (340ms)
-  ✓  7 [chromium] › tests/portfolio.spec.ts:85:3 › responsive layout: tablet (336ms)
-  ✓  8 [chromium] › tests/portfolio.spec.ts:85:3 › responsive layout: desktop (324ms)
+  ✓   2 [chromium] › tests/dashboard.spec.ts:3:1 › dashboard shows totals and four reusable stock cards (638ms)
+  ✓   1 [chromium] › tests/dashboard.spec.ts:15:1 › stock details show the selected holding and can be closed (909ms)
+  ✓   3 [chromium] › tests/dashboard.spec.ts:33:1 › simulated feed starts, updates, pauses and resumes (651ms)
+  ✓   4 [chromium] › tests/dashboard.spec.ts:53:1 › switching exercises retains portfolio edits and destroys dashboard view (496ms)
+  ✓   5 [chromium] › tests/dashboard.spec.ts:71:3 › dashboard responsive: mobile (460ms)
+  ✓   6 [chromium] › tests/dashboard.spec.ts:71:3 › dashboard responsive: tablet (449ms)
+  ✓   8 [chromium] › tests/portfolio.spec.ts:3:1 › initial portfolio shows correct stock cards and P/L (304ms)
+  ✓   7 [chromium] › tests/dashboard.spec.ts:71:3 › dashboard responsive: desktop (517ms)
+  ✓   9 [chromium] › tests/portfolio.spec.ts:20:1 › add holding then remove it and restore original totals (465ms)
+  ✓  10 [chromium] › tests/portfolio.spec.ts:35:1 › invalid input is rejected without changing portfolio (572ms)
+  ✓  12 [chromium] › tests/portfolio.spec.ts:65:1 › keyboard can access the form and remove a holding (387ms)
+  ✓  11 [chromium] › tests/portfolio.spec.ts:51:1 › all stocks can be removed and the sample restored (674ms)
+  ✓  13 [chromium] › tests/portfolio.spec.ts:85:3 › responsive layout: mobile (332ms)
+  ✓  14 [chromium] › tests/portfolio.spec.ts:85:3 › responsive layout: tablet (366ms)
+  ✓  15 [chromium] › tests/portfolio.spec.ts:85:3 › responsive layout: desktop (289ms)
 
-  8 passed (7.0s)
+  15 passed (7.9s)
 
 SUMMARY
-17 unit tests + 8 browser tests = 25 passed, 0 failed.
-Production UI also rendered and visually inspected at 390, 768 and 1440 pixel widths.
-Mac-specific installation was not executed here.
+27 unit tests + 15 Playwright browser tests = 42 passed, 0 failed.
+Dashboard visual layout inspected on desktop and mobile; responsive Playwright checks passed at 390/768/1440 px.
+Mac-specific installation not executed in this environment.

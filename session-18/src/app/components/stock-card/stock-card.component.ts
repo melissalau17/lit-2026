@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   holdingProfitLoss, holdingValue, priceChange, priceChangePercent, StockHolding
@@ -15,7 +15,11 @@ import {
 })
 export class StockCardComponent {
   @Input({ required: true }) stock!: StockHolding;
+  @Input() mode: 'remove' | 'details' = 'remove';
+  @Input() selected = false;
   @Output() remove = new EventEmitter<string>();
+  @Output() detailsRequested = new EventEmitter<string>();
+  @ViewChild('detailsButton') private detailsButton?: ElementRef<HTMLButtonElement>;
 
   getPriceChange(): number { return priceChange(this.stock); }
   getPriceChangePercent(): number { return priceChangePercent(this.stock); }
@@ -25,6 +29,10 @@ export class StockCardComponent {
   getChangeClass(value: number): 'positive' | 'negative' | 'neutral' {
     return value > 0 ? 'positive' : value < 0 ? 'negative' : 'neutral';
   }
+
+  onViewDetails(): void { this.detailsRequested.emit(this.stock.symbol); }
+
+  focusDetailsButton(): void { this.detailsButton?.nativeElement.focus(); }
 
   onRemove(): void {
     this.remove.emit(this.stock.symbol);

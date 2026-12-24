@@ -1,11 +1,11 @@
-<article class="stock-card" [attr.aria-label]="stock.symbol + ' holding'">
+<article class="stock-card" [class.selected]="selected" [attr.aria-label]="stock.symbol + ' holding'">
   <header class="stock-head">
     <div class="symbol-mark" aria-hidden="true">{{ stock.symbol.slice(0, 2) }}</div>
     <div class="stock-identity">
       <h3>{{ stock.symbol }}</h3>
       <p>{{ stock.companyName }}</p>
     </div>
-    <button type="button" class="remove-btn" (click)="onRemove()"
+    <button *ngIf="mode === 'remove'" type="button" class="remove-btn" (click)="onRemove()"
             [attr.aria-label]="'Remove ' + stock.symbol" title="Remove holding">×</button>
   </header>
 
@@ -38,4 +38,9 @@
       </strong>
     </div>
   </footer>
+  <button *ngIf="mode === 'details'" type="button" class="details-button" #detailsButton
+          [attr.aria-label]="'View ' + stock.symbol + ' details'"
+          [attr.aria-pressed]="selected" (click)="onViewDetails()">
+    {{ selected ? 'Selected position' : 'View details' }} <span aria-hidden="true">→</span>
+  </button>
 </article>

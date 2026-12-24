@@ -39,4 +39,19 @@ describe('StockCardComponent — Exercise 18.1', () => {
     button?.click();
     expect(emitted).toEqual(['AAPL']);
   });
+  it('emits details requests in dashboard mode and hides removal', () => {
+    const fixture = TestBed.createComponent(StockCardComponent);
+    fixture.componentRef.setInput('stock', initialHoldings()[0]);
+    fixture.componentRef.setInput('mode', 'details');
+    fixture.componentRef.setInput('selected', true);
+    const emitted: string[] = [];
+    fixture.componentInstance.detailsRequested.subscribe(symbol => emitted.push(symbol));
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.remove-btn')).toBeNull();
+    const button = el.querySelector<HTMLButtonElement>('.details-button');
+    expect(button?.getAttribute('aria-pressed')).toBe('true');
+    button?.click();
+    expect(emitted).toEqual(['AAPL']);
+  });
 });

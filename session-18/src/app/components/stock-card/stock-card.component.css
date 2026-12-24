@@ -35,3 +35,7 @@
 .stock-footer strong { font-size: 16px; display: block; letter-spacing: -.02em; }
 .pnl { text-align: right; }
 @media (max-width: 480px) { .stock-card { padding: 19px; } }
+
+.stock-card.selected { border-color: #146653; box-shadow: 0 0 0 1px #14665355; }
+.details-button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-top: 16px; min-height: 44px; padding: 10px 12px; border: 1px solid #b9cdc5; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 700; color: #146653; background: #f1f8f5; cursor: pointer; }
+.details-button:hover, .details-button[aria-pressed="true"] { border-color: #146653; background: #dff0e8; }

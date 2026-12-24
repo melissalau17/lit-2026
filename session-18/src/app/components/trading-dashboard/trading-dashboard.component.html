@@ -1,0 +1,94 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <div>
+      <h1>Trading dashboard</h1>
+      <p>Watch simulated prices move and explore the performance of each position.</p>
+    </div>
+    <div class="feed-controls">
+      <div class="feed-status" [class.paused]="!isRunning">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{{ isRunning ? 'Simulation running' : 'Simulation paused' }}</span>
+      </div>
+      <button type="button" class="control-button" (click)="togglePriceUpdates()">
+        <span aria-hidden="true">{{ isRunning ? 'Ⅱ' : '▶' }}</span>
+        {{ isRunning ? 'Pause updates' : 'Resume updates' }}
+      </button>
+    </div>
+  </header>
+
+  <section aria-label="Dashboard portfolio summary" class="dashboard-summary">
+    <article class="summary-card primary-summary">
+      <span>Total portfolio value</span>
+      <strong data-testid="dashboard-value">{{ getTotalPortfolioValue() | currency:'USD':'symbol':'1.2-2' }}</strong>
+      <small>Across {{ stocks.length }} positions</small>
+    </article>
+    <article class="summary-card">
+      <span>Total investment</span>
+      <strong data-testid="dashboard-investment">{{ getTotalInvestment() | currency:'USD':'symbol':'1.2-2' }}</strong>
+      <small>Original purchase cost</small>
+    </article>
+    <article class="summary-card">
+      <span>Total unrealized P/L</span>
+      <strong data-testid="dashboard-pnl" [ngClass]="getChangeClass(getTotalProfitLoss())">
+        {{ getTotalProfitLoss() > 0 ? '+' : '' }}{{ getTotalProfitLoss() | currency:'USD':'symbol':'1.2-2' }}
+      </strong>
+      <small>{{ getTotalProfitLossPercent() > 0 ? '+' : '' }}{{ getTotalProfitLossPercent() | number:'1.2-2' }}% return on cost</small>
+    </article>
+  </section>
+
+  <section aria-labelledby="dashboard-holdings-title">
+    <div class="section-heading">
+      <div>
+        <h2 id="dashboard-holdings-title">Market positions</h2>
+        <p>Prices update every 3 seconds while the simulation is running.</p>
+      </div>
+      <button type="button" class="reset-button" (click)="resetDashboard()">Reset simulation</button>
+    </div>
+    <div class="market-meta">
+      <span>Updates: <strong data-testid="update-count">{{ updateCount }}</strong></span>
+      <span>Last update: <strong>{{ lastUpdated ? (lastUpdated | date:'HH:mm:ss') : 'Not started' }}</strong></span>
+    </div>
+
+    <div class="stock-grid">
+      <app-stock-card *ngFor="let stock of stocks; trackBy: trackBySymbol"
+        [stock]="stock" mode="details"
+        [selected]="selectedSymbol === stock.symbol"
+        (detailsRequested)="selectStock($event)">
+      </app-stock-card>
+    </div>
+  </section>
+
+  <section *ngIf="selectedStock as stock; else noSelection"
+      class="position-detail" #positionPanel tabindex="-1" aria-labelledby="position-title">
+    <header class="details-head">
+      <div>
+        <span class="detail-kicker">Position details</span>
+        <h2 id="position-title">{{ stock.symbol }} — {{ stock.companyName }}</h2>
+      </div>
+      <button type="button" class="close-button" (click)="clearSelection()" aria-label="Close position details">×</button>
+    </header>
+    <div class="detail-columns">
+      <dl class="detail-data">
+        <div><dt>Shares owned</dt><dd>{{ stock.shares | number:'1.0-0' }}</dd></div>
+        <div><dt>Purchase price</dt><dd>{{ stock.purchasePrice | currency:'USD':'symbol':'1.2-2' }}</dd></div>
+        <div><dt>Current price</dt><dd data-testid="selected-current-price">{{ stock.currentPrice | currency:'USD':'symbol':'1.2-2' }}</dd></div>
+        <div><dt>Total investment</dt><dd>{{ getStockCost(stock) | currency:'USD':'symbol':'1.2-2' }}</dd></div>
+        <div><dt>Current value</dt><dd>{{ getStockValue(stock) | currency:'USD':'symbol':'1.2-2' }}</dd></div>
+        <div><dt>Trading volume</dt><dd>{{ stock.volume | number:'1.0-0' }}</dd></div>
+      </dl>
+      <aside class="performance">
+        <span>Unrealized profit / loss</span>
+        <strong [ngClass]="getChangeClass(getStockProfitLoss(stock))" data-testid="selected-pnl">
+          {{ getStockProfitLoss(stock) > 0 ? '+' : '' }}{{ getStockProfitLoss(stock) | currency:'USD':'symbol':'1.2-2' }}
+        </strong>
+        <span [ngClass]="getChangeClass(getStockProfitLossPercent(stock))">
+          {{ getStockProfitLossPercent(stock) > 0 ? '+' : '' }}{{ getStockProfitLossPercent(stock) | number:'1.2-2' }}%
+          return on cost
+        </span>
+      </aside>
+    </div>
+  </section>
+  <ng-template #noSelection>
+    <div class="no-selection">Select <strong>View details</strong> on a stock card to inspect its position.</div>
+  </ng-template>
+</div>

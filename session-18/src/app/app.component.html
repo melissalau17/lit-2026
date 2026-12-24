@@ -5,10 +5,17 @@
       <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
       <span>Tradebook<span class="brand-period">.</span></span>
     </a>
-    <span class="course-label">Angular trading portfolio</span>
+    <nav class="view-nav" aria-label="Main navigation">
+      <button type="button" [class.active]="view === 'portfolio'" [attr.aria-pressed]="view === 'portfolio'" (click)="showView('portfolio')">Portfolio</button>
+      <button type="button" [class.active]="view === 'dashboard'" [attr.aria-pressed]="view === 'dashboard'" (click)="showView('dashboard')">Dashboard</button>
+    </nav>
   </div>
 </header>
 <main id="main-content" tabindex="-1">
-  <app-portfolio-viewer></app-portfolio-viewer>
+  <!-- Keep portfolio edits alive when switching views. Destroy the simulated price stream on exit. -->
+  <div [hidden]="view !== 'portfolio'">
+    <app-portfolio-viewer></app-portfolio-viewer>
+  </div>
+  <app-trading-dashboard *ngIf="view === 'dashboard'"></app-trading-dashboard>
 </main>
 <footer class="site-footer">Session 18 · Angular Fundamentals · Educational simulation</footer>
