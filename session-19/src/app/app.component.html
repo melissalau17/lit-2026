@@ -1,0 +1,24 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Tradebook home">
+      <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Tradebook<span class="brand-period">.</span></span>
+    </a>
+    <button type="button" class="lifecycle-button" (click)="toggleWatchlist()">
+      {{ watchlistOpen ? 'Close watchlist' : 'Open watchlist' }}
+    </button>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+  <!-- Conditional rendering demonstrates creating and destroying the child component. -->
+  <app-stock-watchlist *ngIf="watchlistOpen; else closedWatchlist"></app-stock-watchlist>
+  <ng-template #closedWatchlist>
+    <section class="closed-state" aria-labelledby="closed-title">
+      <h1 id="closed-title">Watchlist closed</h1>
+      <p>The watchlist component has been destroyed and its price-update subscription stopped. Open it again to start a fresh sample.</p>
+      <button type="button" class="open-button" (click)="toggleWatchlist()">Start a new watchlist</button>
+    </section>
+  </ng-template>
+</main>
+<footer class="site-footer">Session 19 · Lifecycle &amp; Data Binding · Educational simulation</footer>

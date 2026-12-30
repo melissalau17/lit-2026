@@ -1,0 +1,25 @@
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+.topbar { background: white; border-bottom: 1px solid var(--border); }
+.topbar-inner { max-width: 1240px; margin: 0 auto; padding: 0 28px; min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-size: 23px; letter-spacing: -.065em; font-weight: 800; text-decoration: none; }
+.brand-icon { display: flex; align-items: end; gap: 3px; width: 31px; height: 31px; padding: 7px; border-radius: 8px; background: #146653; }
+.brand-icon i { display: block; width: 4px; height: 45%; border-radius: 1px; background: #e5fbf5; }
+.brand-icon i:nth-child(2) { height: 70%; }
+.brand-icon i:nth-child(3) { height: 100%; }
+.brand-period { color: #258771; }
+.lifecycle-button, .open-button { min-height: 44px; border: 1px solid #bdd3c9; border-radius: 9px; background: #f6faf7; color: #245f4f; padding: 9px 15px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.lifecycle-button:hover { background: #e8f3ed; border-color: #146653; }
+main { flex: 1; }
+.closed-state { max-width: 550px; padding: 38px 26px; text-align: center; margin: 55px auto; border-radius: 18px; border: 1px solid var(--border); background: white; }
+.closed-state h1 { margin: 0 0 10px; font-size: 28px; }
+.closed-state p { color: var(--muted); line-height: 1.6; margin: 0 0 18px; }
+.open-button { background: #146653; color: white; border-color: #146653; }
+.site-footer { text-align: center; color: var(--muted); font-size: 12px; padding: 18px 15px; border-top: 1px solid var(--border); }
+.skip-link { position: absolute; top: -100px; left: 10px; z-index: 5; padding: 10px; background: white; color: var(--text); }
+.skip-link:focus { top: 8px; }
+@media (max-width: 480px) {
+  .topbar-inner { min-height: 61px; padding: 0 13px; gap: 8px; }
+  .brand { font-size: 20px; }
+  .lifecycle-button { font-size: 12px; padding: 9px 11px; }
+  .closed-state { margin: 32px 13px; }
+}

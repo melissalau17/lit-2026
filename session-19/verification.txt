@@ -1,0 +1,37 @@
+Session 19 — verification record
+Date: 2026-12-30
+
+Environment: Linux x86_64, Node.js 24.24.0, npm 11.21.3,
+Angular 22.3.2, Playwright 1.66.1.
+The browser tests used a locally available Chromium executable.
+
+Commands and results:
+  npm run typecheck  PASS (Angular template and TypeScript checks)
+  npm run build      PASS (production build; 262.52 kB initial bundle)
+  npm test           PASS (3 test files, 20 tests)
+  npm run test:e2e   PASS (10 Chromium tests)
+
+Browser checks:
+  PASS Initial sample values, volume, dynamic gain/loss styling
+  PASS Two-way search and clearing the query
+  PASS Add/remove stocks and duplicate prevention
+  PASS Empty watchlist and reset
+  PASS Price updates with active search, pause, resume
+  PASS Destroy and reopen watchlist
+  PASS Keyboard search and add-stock controls
+  PASS Responsive mobile (390 × 844)
+  PASS Responsive tablet (768 × 1024)
+  PASS Responsive desktop (1440 × 900)
+
+Visual review: desktop, tablet and mobile screenshots reviewed; no
+unintended horizontal overflow or clipped stock information observed
+at the tested sizes.
+
+Total: 30 automated tests passed.
+Unit tests include direct verification that the interval stops after
+ngOnDestroy() and that duplicate active timers are prevented.
+
+Limitations: all quotes are simulated, the app stores selections only in
+memory, and macOS installation and execution were not tested directly.
+These checks do not establish production readiness or full accessibility
+compliance.
