@@ -1,0 +1,171 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>Market watchlist</h1>
+      <p>Track simulated quotes, sort market movements and compare Angular loop syntax.</p>
+    </div>
+    <div class="feed-controls">
+      <span class="feed-badge" [class.paused]="!isRunning">
+        <span aria-hidden="true"></span>{{ isRunning ? 'Simulation running' : 'Simulation paused' }}
+      </span>
+      <button type="button" class="button primary" (click)="togglePriceUpdates()">
+        <span aria-hidden="true">{{ isRunning ? 'Ⅱ' : '▶' }}</span>
+        {{ isRunning ? 'Pause updates' : 'Resume updates' }}
+      </button>
+    </div>
+  </header>
+
+  <section class="summary-grid" aria-label="Watchlist summary">
+    <article class="summary summary-main">
+      <span>Stocks watched</span>
+      <strong data-testid="watched-count">{{ watchlist.length }}</strong>
+      <small>Out of {{ quotes.length }} sample securities</small>
+    </article>
+    <article class="summary">
+      <span>Advancing</span>
+      <strong class="positive" data-testid="advancing-count">{{ advancingCount }}</strong>
+      <small>Higher than previous quote</small>
+    </article>
+    <article class="summary">
+      <span>Declining</span>
+      <strong class="negative" data-testid="declining-count">{{ decliningCount }}</strong>
+      <small>{{ unchangedCount }} unchanged</small>
+    </article>
+    <article class="summary">
+      <span>Price updates</span>
+      <strong data-testid="update-count">{{ updateCount }}</strong>
+      <small>Every 3 seconds when running</small>
+    </article>
+  </section>
+
+  <div class="content-grid">
+    <section class="panel watch-panel" aria-labelledby="watch-title">
+      <header class="panel-header">
+        <div>
+          <h2 id="watch-title">My stocks <span class="count">{{ watchlist.length }}</span></h2>
+          <p>Change is measured against the previous quote.</p>
+        </div>
+        <button type="button" class="button outline" (click)="resetWatchlist()">Reset sample</button>
+      </header>
+      <div class="watch-filters"><div class="search-area">
+        <label for="watchlist-search" class="field-label">Search watchlist</label>
+        <div class="search-input">
+          <span aria-hidden="true" class="search-glyph"></span>
+          <input id="watchlist-search" name="watchlistSearch" type="search" [(ngModel)]="searchTerm"
+                 placeholder="Search by symbol or company" autocomplete="off">
+          <button *ngIf="searchTerm" type="button" class="clear-button" (click)="clearSearch()" aria-label="Clear watchlist search">×</button>
+        </div>
+      </div>
+        <div class="field sort-field">
+          <label for="watch-sort">Sort by</label>
+          <select id="watch-sort" [(ngModel)]="sortBy">
+            <option value="added">Added order</option><option value="symbol">Symbol A–Z</option>
+            <option value="price">Price: high to low</option><option value="change">Change %: high to low</option>
+            <option value="volume">Volume: high to low</option>
+          </select>
+        </div>
+      </div>
+      <div class="syntax-control watch-syntax">
+        <label for="watch-syntax">Template syntax</label>
+        <select id="watch-syntax" [(ngModel)]="syntax">
+          <option value="modern">Modern: &#64;for + track</option>
+          <option value="traditional">Traditional: *ngFor + trackBy</option>
+        </select>
+      </div>
+      <div class="list-meta">
+        <span data-testid="result-count">{{ filteredStocks.length }} of {{ watchlist.length }} shown</span>
+        <span>Last quote: <strong>{{ lastUpdateTime ? (lastUpdateTime | date:'HH:mm:ss') : 'Sample data' }}</strong></span>
+      </div>
+
+      <div class="column-labels" aria-hidden="true">
+        <span>Symbol / company</span><span>Price</span><span>Change</span><span>Volume</span><span></span>
+      </div>
+
+      <!-- Modern and traditional structural syntax render the same stock-row template. -->
+      @if (syntax === 'modern') {
+        <ul class="stock-list" aria-label="Watched stocks">
+          @for (stock of filteredStocks; track stock.symbol) {
+            <li class="stock-row" [attr.aria-label]="stock.symbol + ' watched stock'"
+                [style.border-left-color]="getTrendColor(stock)">
+              <ng-container [ngTemplateOutlet]="stockRow" [ngTemplateOutletContext]="{ $implicit: stock }"></ng-container>
+            </li>
+          } @empty {
+            <li><ng-container [ngTemplateOutlet]="emptyWatchlist"></ng-container></li>
+          }
+        </ul>
+      } @else {
+        <ul class="stock-list" *ngIf="filteredStocks.length > 0; else emptyWatchlist" aria-label="Watched stocks">
+          <li *ngFor="let stock of filteredStocks; trackBy: trackBySymbol" class="stock-row"
+              [attr.aria-label]="stock.symbol + ' watched stock'" [style.border-left-color]="getTrendColor(stock)">
+            <ng-container [ngTemplateOutlet]="stockRow" [ngTemplateOutletContext]="{ $implicit: stock }"></ng-container>
+          </li>
+        </ul>
+      }
+      <ng-template #stockRow let-stock>
+          <div class="identity">
+            <div class="symbol-icon" aria-hidden="true">{{ stock.symbol.slice(0, 2) }}</div>
+            <div class="identity-copy"><strong>{{ stock.symbol }}</strong><span>{{ stock.companyName }}</span></div>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Price</span>
+            <strong data-testid="stock-price">{{ stock.price | currency:'USD':'symbol':'1.2-2' }}</strong>
+          </div>
+          <div class="metric trend" [class.positive]="getTrend(stock) === 'positive'"
+               [class.negative]="getTrend(stock) === 'negative'" [class.neutral]="getTrend(stock) === 'neutral'">
+            <span class="metric-label">Change</span>
+            <strong data-testid="stock-change">
+              <span aria-hidden="true">{{ getChange(stock) > 0 ? '↗' : getChange(stock) < 0 ? '↘' : '−' }}</span>
+              {{ getChange(stock) > 0 ? '+' : '' }}{{ getChange(stock) | currency:'USD':'symbol':'1.2-2' }}
+            </strong>
+            <span class="percent">{{ getChangePercent(stock) > 0 ? '+' : '' }}{{ getChangePercent(stock) | number:'1.2-2' }}%</span>
+          </div>
+          <div class="metric volume"><span class="metric-label">Volume</span><strong>{{ stock.volume | number:'1.0-0' }}</strong></div>
+          <button type="button" class="remove-button" (click)="removeStock(stock.symbol)"
+                  [attr.aria-label]="'Remove ' + stock.symbol" title="Remove from watchlist">×</button>
+      </ng-template>
+      <ng-template #emptyWatchlist>
+        <div class="empty-state">
+          <h3>{{ watchlist.length === 0 ? 'Your watchlist is empty' : 'No matching stocks' }}</h3>
+          <p>{{ watchlist.length === 0 ? 'Choose stocks from the market list to start watching.' : 'Try a different symbol or company name.' }}</p>
+          <button *ngIf="searchTerm" type="button" class="button outline" (click)="clearSearch()">Clear filter</button>
+        </div>
+      </ng-template>
+    </section>
+
+    <aside class="panel catalog-panel" aria-labelledby="catalog-title">
+      <header class="catalog-header">
+        <h2 id="catalog-title">Add stocks</h2>
+        <p>Select stocks from the simulated market catalog.</p>
+      </header>
+      <div class="catalog-search">
+        <label for="catalog-search" class="field-label">Find a stock</label>
+        <div class="search-input">
+          <span aria-hidden="true" class="search-glyph"></span>
+          <input id="catalog-search" name="catalogSearch" type="search" [(ngModel)]="catalogSearch"
+                 placeholder="Symbol or company" autocomplete="off">
+          <button *ngIf="catalogSearch" type="button" class="clear-button" (click)="clearCatalogSearch()" aria-label="Clear catalog search">×</button>
+        </div>
+      </div>
+      <ul class="catalog-list" *ngIf="filteredCatalog.length > 0; else emptyCatalog" aria-label="Available stocks">
+        <li *ngFor="let stock of filteredCatalog; trackBy: trackBySymbol" class="catalog-row" [attr.aria-label]="stock.symbol + ' available stock'">
+          <div class="catalog-identity">
+            <strong>{{ stock.symbol }}</strong>
+            <span>{{ stock.companyName }}</span>
+            <small>{{ stock.price | currency:'USD':'symbol':'1.2-2' }}</small>
+          </div>
+          <button class="add-button" type="button" (click)="addStock(stock.symbol)"
+                  [attr.aria-label]="'Add ' + stock.symbol" title="Add to watchlist">+ Add</button>
+        </li>
+      </ul>
+      <ng-template #emptyCatalog>
+        <div class="empty-state compact">
+          <h3>{{ availableStocks.length === 0 ? 'All sample stocks added' : 'No available matches' }}</h3>
+          <p>{{ availableStocks.length === 0 ? 'Remove a stock to make it available again.' : 'Try a different search term.' }}</p>
+        </div>
+      </ng-template>
+    </aside>
+  </div>
+
+  <div *ngIf="notice" class="notice" role="status">{{ notice }}</div>
+  <p class="footnote">All prices and volumes are simulated course data, not live financial-market quotations.</p>
+</div>

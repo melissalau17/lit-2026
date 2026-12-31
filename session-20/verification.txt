@@ -1,0 +1,41 @@
+Tradebook — Session 20 Verification
+Date: 2026-12-31
+
+Environment: Linux x86_64, Node.js 24.24.0, npm 11.21.3,
+Angular 22.3.2, Playwright 1.66.1. Browser tests used a locally available
+Chromium executable. The project lockfile matches the package manifest.
+
+Final verification results:
+  npm run typecheck  PASS (Angular / TypeScript compilation)
+  npm run build      PASS (production build; 336.40 kB initial bundle)
+  npm test           PASS (5 test files, 38 tests)
+  npm run test:e2e   PASS (14 Chromium tests)
+
+Browser test coverage:
+  PASS Portfolio totals, P&L classes and allocation
+  PASS Combined search, sector and profitable-only filters
+  PASS Conditional market status and closed-market submission prevention
+  PASS Prefilled order ticket from portfolio actions
+  PASS Watchlist sorting, adding and removing in both template modes
+  PASS Search and empty states in both loop implementations
+  PASS Timed quote updates, pause/resume, navigation and syntax switching
+  PASS Market order quantity validation and local simulation feedback
+  PASS Limit/stop order visibility, validation and preview (modern)
+  PASS Limit/stop order visibility, validation and preview (traditional)
+  PASS Watchlist keyboard search and add controls
+  PASS All three views on mobile (390 × 844)
+  PASS All three views on tablet (768 × 1024)
+  PASS All three views on desktop (1440 × 900)
+
+Visual review: portfolio, watchlist and order ticket inspected at all
+three viewport sizes. The submit control is located after the order
+preview. No unintended horizontal overflow was observed at these sizes.
+
+Total: 52 automated tests passed.
+
+Limitations: the trading data, market status and order submission are
+simulated. Portfolio and quote feed values are independent; recording
+an order does not alter holdings. The project was tested using installed
+dependencies in Linux; a fresh macOS install and execution must be
+verified locally. These checks do not establish full accessibility
+compliance or production readiness.

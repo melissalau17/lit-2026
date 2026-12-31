@@ -1,0 +1,119 @@
+<section class="page">
+  <header class="page-header">
+    <div><h1>Order ticket</h1><p>Prepare and review a simulated market, limit or stop order.</p></div>
+    <span class="feed-badge" [class.paused]="!isMarketOpen"><i></i>{{ isMarketOpen ? 'Market open' : 'Market closed' }}</span>
+  </header>
+  <div class="order-layout">
+    <section class="panel form-panel" aria-labelledby="order-title">
+      <header class="panel-header">
+        <div><h2 id="order-title">Create order</h2><p>Choose a security, side and execution type.</p></div>
+        <button type="button" class="button outline" (click)="reset()">Reset form</button>
+      </header>
+      <div class="syntax-control">
+        <label for="order-syntax">Template syntax</label>
+        <select id="order-syntax" [(ngModel)]="syntax">
+          <option value="modern">Modern: &#64;if + &#64;switch</option><option value="traditional">Traditional: *ngIf + ngSwitch</option>
+        </select>
+      </div>
+      <form id="trade-order" (ngSubmit)="placeOrder()" novalidate aria-label="Trading order">
+        <div class="field">
+          <label for="symbol">Security</label>
+          <select id="symbol" name="symbol" [(ngModel)]="symbol" (ngModelChange)="onEdit()" [attr.aria-invalid]="!selectedSecurity" [attr.aria-describedby]="!selectedSecurity ? 'symbol-error' : null">
+            <option value="">Select a stock</option>
+            @for (security of securities; track security.symbol) {
+              <option [value]="security.symbol">{{ security.symbol }} — {{ security.name }}</option>
+            }
+          </select>
+          @if (syntax === 'modern') {
+            @if (!selectedSecurity) { <p class="validation" id="symbol-error">Select a security to continue.</p> }
+          } @else {
+            <p *ngIf="!selectedSecurity" class="validation" id="symbol-error">Select a security to continue.</p>
+          }
+        </div>
+        <fieldset class="side-field">
+          <legend>Order side</legend>
+          <div class="side-options">
+            <label [class.selected]="side === 'Buy'" class="buy-option"><input type="radio" name="side" value="Buy" [(ngModel)]="side" (ngModelChange)="onEdit()">Buy</label>
+            <label [class.selected]="side === 'Sell'" class="sell-option"><input type="radio" name="side" value="Sell" [(ngModel)]="side" (ngModelChange)="onEdit()">Sell</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="order-type">Order type</label>
+          <select id="order-type" name="orderType" [ngModel]="orderType" (ngModelChange)="changeOrderType($event)">
+            @for (type of orderTypes; track type) { <option [value]="type">{{ type }}</option> }
+          </select>
+        </div>
+        <div class="field">
+          <label for="quantity">Quantity (shares)</label>
+          <input id="quantity" name="quantity" type="number" min="1" step="1" [(ngModel)]="quantity" (ngModelChange)="onEdit()" [attr.aria-invalid]="!quantityValid" [attr.aria-describedby]="!quantityValid ? 'quantity-error' : null">
+          @if (syntax === 'modern') {
+            @if (!quantityValid) { <p class="validation" id="quantity-error">Quantity must be a whole number of at least 1.</p> }
+          } @else {
+            <p *ngIf="!quantityValid" class="validation" id="quantity-error">Quantity must be a whole number of at least 1.</p>
+          }
+        </div>
+        <!-- Switch between the two implementations without changing form state. -->
+        @if (syntax === 'modern') {
+          @switch (orderType) {
+            @case ('Market') { <ng-container [ngTemplateOutlet]="marketInfo"></ng-container> }
+            @case ('Limit') { <ng-container [ngTemplateOutlet]="limitField"></ng-container> }
+            @case ('Stop') { <ng-container [ngTemplateOutlet]="stopField"></ng-container> }
+          }
+        } @else {
+          <ng-container [ngSwitch]="orderType">
+            <ng-container *ngSwitchCase="'Market'" [ngTemplateOutlet]="marketInfo"></ng-container>
+            <ng-container *ngSwitchCase="'Limit'" [ngTemplateOutlet]="limitField"></ng-container>
+            <ng-container *ngSwitchCase="'Stop'" [ngTemplateOutlet]="stopField"></ng-container>
+          </ng-container>
+        }
+        <ng-template #marketInfo><div class="field-info"><strong>Market order</strong><span>Uses the sample reference price for estimation. Actual market execution is not guaranteed at a quoted price.</span></div></ng-template>
+        <ng-template #limitField>
+          <div class="field">
+            <label for="limit-price">Limit price (USD)</label>
+            <input id="limit-price" name="limitPrice" type="number" min="0.01" step="0.01" [(ngModel)]="limitPrice" (ngModelChange)="onEdit()" [attr.aria-invalid]="!validPrice(limitPrice)" [attr.aria-describedby]="!validPrice(limitPrice) ? 'limit-error' : null" placeholder="0.00">
+            @if (syntax === 'modern') {
+              @if (!validPrice(limitPrice)) { <p class="validation" id="limit-error">Enter a limit price of at least $0.01.</p> }
+            } @else {
+              <p *ngIf="!validPrice(limitPrice)" class="validation" id="limit-error">Enter a limit price of at least $0.01.</p>
+            }
+            <small>A limit order sets the maximum buy price or minimum sell price.</small>
+          </div>
+        </ng-template>
+        <ng-template #stopField>
+          <div class="field">
+            <label for="stop-price">Stop price (USD)</label>
+            <input id="stop-price" name="stopPrice" type="number" min="0.01" step="0.01" [(ngModel)]="stopPrice" (ngModelChange)="onEdit()" [attr.aria-invalid]="!validPrice(stopPrice)" [attr.aria-describedby]="!validPrice(stopPrice) ? 'stop-error' : null" placeholder="0.00">
+            @if (syntax === 'modern') {
+              @if (!validPrice(stopPrice)) { <p class="validation" id="stop-error">Enter a stop price of at least $0.01.</p> }
+            } @else {
+              <p *ngIf="!validPrice(stopPrice)" class="validation" id="stop-error">Enter a stop price of at least $0.01.</p>
+            }
+            <small>The stop price is a trigger, not a guaranteed execution price.</small>
+          </div>
+        </ng-template>
+        @if (!isMarketOpen) { <p class="validation market-message">The simulated market is closed. Open it from Portfolio before submitting.</p> }
+      </form>
+    </section>
+    <aside class="panel preview-panel" aria-labelledby="preview-title">
+      <header class="panel-header"><div><h2 id="preview-title">Order preview</h2><p>Review your order before recording it.</p></div></header>
+      <div class="preview-security">
+        <span class="symbol-icon" aria-hidden="true">{{ selectedSecurity ? symbol.slice(0,2) : '—' }}</span>
+        <div><strong>{{ symbol || 'Select a security' }}</strong><small>{{ selectedSecurity?.name || 'No stock selected' }}</small></div>
+        <span class="side-badge" [ngClass]="side === 'Buy' ? 'buy' : 'sell'">{{ side }}</span>
+      </div>
+      <dl>
+        <div><dt>Order type</dt><dd data-testid="preview-type">{{ orderType }}</dd></div>
+        <div><dt>Quantity</dt><dd data-testid="preview-quantity">{{ quantityValid ? quantity : '—' }}</dd></div>
+        <div><dt>Sample quote</dt><dd>{{ selectedSecurity ? (selectedSecurity.price | currency:'USD') : '—' }}</dd></div>
+        <div><dt>{{ orderType === 'Market' ? 'Reference price' : orderType === 'Limit' ? 'Limit price' : 'Trigger price' }}</dt><dd>{{ referencePrice !== null ? (referencePrice | currency:'USD') : '—' }}</dd></div>
+      </dl>
+      <div class="estimate">
+        <span>Estimated order value</span><strong data-testid="estimated-total">{{ estimatedTotal !== null && formValid ? (estimatedTotal | currency:'USD') : '—' }}</strong>
+        <small>Quantity × reference price. Excludes fees; not a fill or execution guarantee.</small>
+      </div>
+      <p class="preview-note">This is an educational simulation. Recording an order does not change your portfolio holdings or send any order to an exchange.</p>
+      <button class="button primary submit" type="submit" form="trade-order" [disabled]="!canSubmit">Record simulated order</button>
+      @if (submittedMessage) { <p role="status" class="confirmation">{{ submittedMessage }}</p> }
+    </aside>
+  </div>
+</section>
