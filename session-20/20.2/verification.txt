@@ -1,0 +1,10 @@
+Exercise 20.2 — Stock Watchlist
+Typecheck: passed
+Production build: passed (283.70 kB initial bundle)
+Unit tests: 23/23 passed
+Playwright: 7/7 passed
+Coverage: simulated updates, pause/resume, subscription cleanup,
+close/reopen, add/remove, sorting/search, traditional/modern syntax,
+keyboard controls, and responsive checks at 390, 768, and 1440 px.
+Tested on Linux using Node 24.24.0 and Chromium.
+macOS installation/run must be verified locally.

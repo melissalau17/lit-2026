@@ -1,0 +1,69 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h1>Portfolio dashboard</h1>
+      <p>Monitor positions, sector exposure and unrealized profit or loss.</p>
+    </div>
+    <div class="market-controls">
+      <span *ngIf="isMarketOpen" class="feed-badge open"><i></i> Market open</span>
+      <span *ngIf="!isMarketOpen" class="feed-badge paused"><i></i> Market closed</span>
+      <button class="button outline" type="button" (click)="marketToggle.emit()">{{ isMarketOpen ? 'Close market' : 'Open market' }}</button>
+    </div>
+  </header>
+  <section class="portfolio-summary" aria-label="Portfolio summary">
+    <article class="summary summary-main">
+      <span>Total portfolio value</span>
+      <strong data-testid="total-value">{{ calculateTotalValue() | currency:'USD' }}</strong>
+      <small>Cost basis {{ calculateTotalCost() | currency:'USD' }}</small>
+    </article>
+    <article class="summary">
+      <span>Unrealized P&amp;L</span>
+      <strong [ngClass]="movement(calculateTotalProfitLoss())" data-testid="total-pl">{{ calculateTotalProfitLoss() > 0 ? '+' : '' }}{{ calculateTotalProfitLoss() | currency:'USD' }}</strong>
+      <small [ngClass]="movement(calculatePortfolioReturn())">{{ calculatePortfolioReturn() > 0 ? '+' : '' }}{{ calculatePortfolioReturn() | number:'1.2-2' }}% return</small>
+    </article>
+    <article class="summary">
+      <span>Open positions</span>
+      <strong data-testid="position-count">{{ positions.length }}</strong>
+      <small>{{ getFilteredPositions().length }} matching filters</small>
+    </article>
+    <article class="summary allocation">
+      <span>Sector allocation</span>
+      <div class="allocation-bar" role="img" aria-label="Portfolio value by sector">
+        <span *ngFor="let item of getAllocation()" [ngStyle]="{'width.%': item.percentage, 'background-color': item.color}"></span>
+      </div>
+      <div *ngFor="let item of getAllocation()" class="allocation-item"><i [ngStyle]="{'background-color': item.color}"></i><span>{{ item.sector }}</span><b>{{ item.percentage | number:'1.1-1' }}%</b></div>
+    </article>
+  </section>
+  <section class="panel positions-panel" aria-labelledby="positions-title">
+    <header class="panel-header">
+      <div><h2 id="positions-title">Your positions <span class="count">{{ positions.length }}</span></h2>
+      <p>All values are in USD. Filters do not change portfolio totals.</p></div>
+      <button type="button" class="button outline" (click)="clearFilters()">Clear filters</button>
+    </header>
+    <div class="filters">
+      <div class="field"><label for="position-search">Search positions</label><input id="position-search" type="search" [(ngModel)]="searchTerm" placeholder="Symbol or company"></div>
+      <div class="field"><label for="sector">Sector</label><select id="sector" [(ngModel)]="selectedSector"><option value="">All sectors</option><option *ngFor="let sector of sectors" [value]="sector">{{ sector }}</option></select></div>
+      <label class="check-field"><input type="checkbox" [(ngModel)]="showProfitableOnly"> Profitable only</label>
+    </div>
+    <p *ngIf="actionNotice" class="action-notice" role="status">{{ actionNotice }}</p>
+    <p class="list-meta" data-testid="filtered-count">{{ getFilteredPositions().length }} of {{ positions.length }} positions shown</p>
+    <div class="position-head" aria-hidden="true"><span>Security</span><span>Shares</span><span>Current price</span><span>Market value</span><span>Unrealized P&amp;L</span><span>Actions</span></div>
+    <ul class="positions" *ngIf="getFilteredPositions().length > 0; else noResults" aria-label="Positions">
+      <li *ngFor="let position of getFilteredPositions(); trackBy: trackBySymbol" class="position-card" [ngClass]="movement(calculatePositionPL(position))" [attr.aria-label]="position.symbol + ' position'">
+        <div class="position-identity"><span class="symbol-icon" aria-hidden="true">{{ position.symbol.slice(0,2) }}</span><div><strong>{{ position.symbol }}</strong><small>{{ position.name }}</small><span class="sector-badge">{{ position.sector }}</span></div></div>
+        <div class="metric"><span class="metric-label">Shares</span><strong>{{ position.shares | number }}</strong></div>
+        <div class="metric"><span class="metric-label">Price</span><strong>{{ position.currentPrice | currency:'USD' }}</strong><small>Avg {{ position.avgCost | currency:'USD' }}</small></div>
+        <div class="metric"><span class="metric-label">Value</span><strong>{{ calculatePositionValue(position) | currency:'USD' }}</strong></div>
+        <div class="metric pl" [ngStyle]="{'color': calculatePositionPL(position) > 0 ? 'var(--positive)' : calculatePositionPL(position) < 0 ? 'var(--negative)' : 'var(--muted)'}">
+          <span class="metric-label">P&amp;L</span><strong data-testid="position-pl">{{ calculatePositionPL(position) > 0 ? '+' : '' }}{{ calculatePositionPL(position) | currency:'USD' }}</strong><small>{{ calculatePositionPLPercent(position) > 0 ? '+' : '' }}{{ calculatePositionPLPercent(position) | number:'1.2-2' }}%</small>
+        </div>
+        <div class="position-actions" *ngIf="isMarketOpen; else closed">
+          <button class="button action buy" type="button" (click)="requestOrder(position,'Buy')" [attr.aria-label]="'Buy ' + position.symbol">Buy</button>
+          <button class="button action sell" type="button" (click)="requestOrder(position,'Sell')" [attr.aria-label]="'Sell ' + position.symbol">Sell</button>
+        </div>
+        <ng-template #closed><small class="market-closed">Market closed</small></ng-template>
+      </li>
+    </ul>
+    <ng-template #noResults><div class="empty-state"><h3>No positions match your filters</h3><p>Try another sector or search term.</p><button class="button outline" type="button" (click)="clearFilters()">Reset filters</button></div></ng-template>
+  </section>
+</section>

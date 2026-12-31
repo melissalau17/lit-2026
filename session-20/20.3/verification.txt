@@ -1,0 +1,10 @@
+Exercise 20.3 — Trading Order Form
+Typecheck: passed
+Production build: passed (267.11 kB initial bundle)
+Unit tests: 11/11 passed
+Playwright: 7/7 passed
+Coverage: market/limit/stop fields, validation, live preview, traditional
+and modern syntax, market-status guard, local simulation confirmation,
+and responsive checks at 390, 768 and 1440 px.
+Tested on Linux using Node 24.24.0 and Chromium.
+macOS installation/run must be verified locally.

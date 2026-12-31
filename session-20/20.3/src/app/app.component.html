@@ -1,0 +1,11 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Tradebook home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Tradebook<span class="brand-period">.</span></span></a>
+    <div class="topbar-actions"><span class="exercise-label">20.3 · Trading Order Form</span><button class="button outline" type="button" (click)="toggleMarket()">{{ isMarketOpen ? 'Close market' : 'Open market' }}</button></div>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+  <app-trading-order-form [isMarketOpen]="isMarketOpen" />
+</main>
+<footer class="site-footer">Tradebook · Exercise 20.3 · Educational simulation only.</footer>

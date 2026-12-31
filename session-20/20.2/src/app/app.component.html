@@ -1,0 +1,19 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Tradebook home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Tradebook<span class="brand-period">.</span></span></a>
+    <div class="topbar-actions"><span class="exercise-label">20.2 · Stock Watchlist</span><button class="button outline" type="button" (click)="toggleWatchlist()">{{ watchlistOpen ? 'Close watchlist' : 'Open watchlist' }}</button></div>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+  @if (watchlistOpen) {
+    <app-stock-watchlist />
+  } @else {
+    <section class="panel closed-state">
+      <h1>Watchlist closed</h1>
+      <p>The component was destroyed and the price subscription stopped. Open it again to start a new sample.</p>
+      <button class="button primary" type="button" (click)="toggleWatchlist()">Start a fresh watchlist</button>
+    </section>
+  }
+</main>
+<footer class="site-footer">Tradebook · Exercise 20.2 · Educational simulation only.</footer>
